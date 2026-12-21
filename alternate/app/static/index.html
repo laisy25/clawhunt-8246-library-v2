@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>青禾社区图书馆 · 借阅与预约</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">青</span>
+      <div>
+        <h1>青禾社区图书馆</h1>
+        <p class="sub">借阅 · 预约 · 续借 · 罚款</p>
+      </div>
+    </div>
+    <div class="today-box">
+      <span data-testid="today" id="today-label" class="today"></span>
+      <span data-testid="open-status" id="open-status" class="badge"></span>
+      <label class="member-picker">当前读者
+        <select data-testid="member-select" id="member-select"></select>
+      </label>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button data-testid="tab-catalog" class="tab active" data-tab="catalog" role="tab">馆藏</button>
+    <button data-testid="tab-my" class="tab" data-tab="my" role="tab">我的借阅</button>
+    <button data-testid="tab-queue" class="tab" data-tab="queue" role="tab">预约队列</button>
+  </nav>
+
+  <main>
+    <section id="panel-catalog" class="panel">
+      <div class="toolbar">
+        <input data-testid="catalog-search" id="catalog-search" type="search"
+               placeholder="搜索书名、作者或 ISBN" autocomplete="off">
+        <span class="hint">没有可借副本时可以预约；到书后请在取书截止日前取书</span>
+      </div>
+      <div data-testid="catalog-list" id="catalog-list" class="book-grid"></div>
+    </section>
+
+    <section id="panel-my" class="panel hidden">
+      <div class="section-head">
+        <h2>当前借阅</h2>
+        <span class="hint">到期日、取书截止日遇到闭馆日会顺延到下一个开馆日</span>
+      </div>
+      <div data-testid="my-loans" id="my-loans"></div>
+
+      <div class="section-head" style="margin-top:26px">
+        <h2>我的预约</h2>
+      </div>
+      <div data-testid="my-holds" id="my-holds"></div>
+
+      <div class="section-head" style="margin-top:26px">
+        <h2>逾期罚款</h2>
+      </div>
+      <div data-testid="fines-panel" id="fines-panel" class="fines-panel"></div>
+    </section>
+
+    <section id="panel-queue" class="panel hidden">
+      <div class="section-head">
+        <h2>预约队列</h2>
+        <span class="hint">排队顺序：教师 &gt; 学生 &gt; 访客；同级按预约先后</span>
+      </div>
+      <div data-testid="queue-list" id="queue-list"></div>
+    </section>
+  </main>
+
+  <div data-testid="toast" id="toast" class="toast hidden" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# 青禾社区图书馆 v2 · 独立 verifier
+# 运行时间: 2026-12-21 20:52:08
+# 候选工作区: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-8246\negative\empty
+
+FAIL: 候选目录不可用（不存在或缺少 run.py）：C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-8246\negative\empty
+
+# verifier exit=1

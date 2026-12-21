@@ -1,0 +1,482 @@
+# 青禾社区图书馆 v2 · 独立 verifier
+# 运行时间: 2026-12-21 21:01:32
+# 候选工作区: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-8246\negative\partial
+
+.........FFF...FFF....F.F.FF.F.F.FFFFFF...F.FFFFFFFFF.FFFFF...F.F......F [ 90%]
+FFFFFFFF                                                                 [100%]
+================================== FAILURES ===================================
+_________________ test_renew_due_date_rolls_over_closed_days __________________
+verifier\tests\test_02_dates_closed_days.py:66: in test_renew_due_date_rolls_over_closed_days
+    assert r1["due_on"] == "2026-12-28" == due_on_renew(cfg, "2026-12-21")
+E   AssertionError: assert '2027-01-04' == '2026-12-28'
+E     
+E     - 2026-12-28
+E     + 2027-01-04
+_________________ test_pickup_deadline_rolls_over_closed_days _________________
+verifier\tests\test_02_dates_closed_days.py:96: in test_pickup_deadline_rolls_over_closed_days
+    assert h["pickup_deadline"] == "2026-12-24" == pickup_deadline(cfg, "2026-12-22")
+E   AssertionError: assert '2026-12-28' == '2026-12-24'
+E     
+E     - 2026-12-24
+E     ?          ^
+E     + 2026-12-28
+E     ?          ^
+_________ test_ready_hold_valid_on_deadline_day_and_expired_next_day __________
+verifier\tests\test_02_dates_closed_days.py:141: in test_ready_hold_valid_on_deadline_day_and_expired_next_day
+    assert hold_on(b2["id"])["pickup_deadline"] == "2026-12-24"
+E   AssertionError: assert '2026-12-28' == '2026-12-24'
+E     
+E     - 2026-12-24
+E     ?          ^
+E     + 2026-12-28
+E     ?          ^
+____________ test_queue_priority_is_tier_then_creation_and_dynamic ____________
+verifier\tests\test_03_holds_queue.py:65: in test_queue_priority_is_tier_then_creation_and_dynamic
+    assert [h["member_id"] for h in group["waiting"]] == [t1["id"], s1["id"], s2["id"], v1["id"]]
+E   assert [2, 3, 4, 5] == [5, 2, 4, 3]
+E     
+E     At index 0 diff: 2 != 5
+E     Use -v to get more diff
+_________________ test_return_promotes_top_and_reserves_copy __________________
+verifier\tests\test_03_holds_queue.py:93: in test_return_promotes_top_and_reserves_copy
+    assert th["status"] == "ready"
+E   AssertionError: assert 'waiting' == 'ready'
+E     
+E     - ready
+E     + waiting
+______________________ test_add_copy_assigns_immediately ______________________
+verifier\tests\test_03_holds_queue.py:116: in test_add_copy_assigns_immediately
+    assert h2["position"] == 1 and api.holds(first["id"])[0]["position"] == 2
+E   assert (2 == 1)
+___________________ test_fulfill_blocked_by_fines_until_pay ___________________
+verifier\tests\test_03_holds_queue.py:274: in test_fulfill_blocked_by_fines_until_pay
+    assert fines["outstanding_cents"] == 200 and fines["blocked"] is True
+E   assert (0 == 200)
+___________________ test_queue_endpoint_shape_and_ordering ____________________
+verifier\tests\test_03_holds_queue.py:350: in test_queue_endpoint_shape_and_ordering
+    assert [(h["id"], h["position"]) for h in g1["waiting"]] == [
+E   assert [(1, 1), (2, ...3, 3), (4, 4)] == [(3, 1), (1, ...4, 3), (2, 4)]
+E     
+E     At index 0 diff: (1, 1) != (3, 1)
+E     Use -v to get more diff
+_________________ test_renew_due_date_rolls_over_closed_days __________________
+verifier\tests\test_04_renewals.py:27: in test_renew_due_date_rolls_over_closed_days
+    assert r1["due_on"] == "2026-12-28" == due_on_renew(cfg, "2026-12-21")
+E   AssertionError: assert '2027-01-04' == '2026-12-28'
+E     
+E     - 2026-12-28
+E     + 2027-01-04
+____________________ test_max_renewals_is_read_from_config ____________________
+verifier\tests\test_04_renewals.py:52: in test_max_renewals_is_read_from_config
+    assert r1["due_on"] == "2026-12-21"  # 12-17+2=12-19（周六）→ 12-21（周一）
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert '2026-12-31' == '2026-12-21'
+E     
+E     - 2026-12-21
+E     ?         ^
+E     + 2026-12-31
+E     ?         ^
+__________________ test_renew_reason_priority_and_loan_flags __________________
+verifier\tests\test_04_renewals.py:101: in test_renew_reason_priority_and_loan_flags
+    assert r["due_on"] == "2026-12-21"
+E   AssertionError: assert '2026-12-31' == '2026-12-21'
+E     
+E     - 2026-12-21
+E     ?         ^
+E     + 2026-12-31
+E     ?         ^
+_____________________ test_renew_is_not_blocked_by_fines ______________________
+verifier\tests\test_04_renewals.py:169: in test_renew_is_not_blocked_by_fines
+    assert api.fines(m["id"])["blocked"] is True
+E   assert False is True
+__________________________ test_fine_formula_and_cap __________________________
+verifier\tests\test_05_fines.py:73: in test_fine_formula_and_cap
+    assert before["accrued_fine_cents"] == 500 and before["fine_cents"] == 0
+E   assert (1650 == 500)
+___________________ test_blocking_threshold_exact_boundary ____________________
+verifier\tests\test_05_fines.py:123: in test_blocking_threshold_exact_boundary
+    assert ret["fine_cents"] == 100 == fine_cents(cfg, "2026-12-16", "2026-12-17")
+E   assert 0 == 100
+_________ test_overdue_unreturned_does_not_block_accrued_vs_assessed __________
+verifier\tests\test_05_fines.py:168: in test_overdue_unreturned_does_not_block_accrued_vs_assessed
+    assert active["fine_cents"] == 0 and active["accrued_fine_cents"] == 500
+E   assert (0 == 0 and 350 == 500)
+______________ test_return_promotes_ready_hold_and_assesses_fine ______________
+verifier\tests\test_05_fines.py:209: in test_return_promotes_ready_hold_and_assesses_fine
+    assert ret["fine_cents"] == 200 and ret["returned_on"] == "2026-12-19"
+E   assert (0 == 200)
+___________________ test_error_priority_for_hold_and_borrow ___________________
+verifier\tests\test_05_fines.py:245: in test_error_priority_for_hold_and_borrow
+    assert api.fines(m["id"])["blocked"] is True
+E   assert False is True
+____________________ test_fine_policy_is_read_from_config _____________________
+verifier\tests\test_05_fines.py:291: in test_fine_policy_is_read_from_config
+    assert ret1["fine_cents"] == 90 == fine_cents(cfg, "2026-12-28", "2027-01-01")
+E   assert 100 == 90
+________________ test_migrated_overdue_loan_fine_and_blocking _________________
+verifier\tests\test_06_migration.py:148: in test_migrated_overdue_loan_fine_and_blocking
+    assert fines["outstanding_cents"] == 550 and fines["blocked"] is True
+E   assert (550 == 550 and False is True)
+__________ test_borrow_replay_returns_same_response_and_no_duplicate __________
+verifier\tests\test_07_idempotency.py:19: in test_borrow_replay_returns_same_response_and_no_duplicate
+    body2 = api.json(replay, 201)
+            ^^^^^^^^^^^^^^^^^^^^^
+verifier\verifier_harness.py:297: in json
+    raise AssertionError(f"期望 HTTP {expected_status}，实际 {resp.status_code}：{resp.text[:500]}")
+E   AssertionError: 期望 HTTP 201，实际 409：{"code":"ALREADY_BORROWED","message":"该读者已借阅此题名，未归还前不能重复借阅"}
+___________ test_hold_replay_returns_same_response_and_no_duplicate ___________
+verifier\tests\test_07_idempotency.py:32: in test_hold_replay_returns_same_response_and_no_duplicate
+    replay = api.json(api.hold(m["id"], b["id"], key="hold-7101"), 201)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\verifier_harness.py:297: in json
+    raise AssertionError(f"期望 HTTP {expected_status}，实际 {resp.status_code}：{resp.text[:500]}")
+E   AssertionError: 期望 HTTP 201，实际 409：{"code":"ACTIVE_HOLD_EXISTS","message":"该读者对此题名已有排队中或待取书的预约"}
+_______________ test_return_replay_does_not_double_assess_fine ________________
+verifier\tests\test_07_idempotency.py:49: in test_return_replay_does_not_double_assess_fine
+    replay = api.json(api.return_loan(loan["id"], key="ret-7201"), 200)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\verifier_harness.py:297: in json
+    raise AssertionError(f"期望 HTTP {expected_status}，实际 {resp.status_code}：{resp.text[:500]}")
+E   AssertionError: 期望 HTTP 200，实际 409：{"code":"LOAN_NOT_ACTIVE","message":"该借阅已归还"}
+___________________ test_renew_replay_does_not_renew_twice ____________________
+verifier\tests\test_07_idempotency.py:66: in test_renew_replay_does_not_renew_twice
+    assert replay == first
+E   AssertionError: assert {'id': 1, 'co...: '续借幂等', ...} == {'id': 1, 'co...: '续借幂等', ...}
+E     
+E     Omitting 11 identical items, use -vv to show
+E     Differing items:
+E     {'renew_count': 2} != {'renew_count': 1}
+E     {'due_on': '2027-01-25'} != {'due_on': '2027-01-11'}
+E     {'renewable': False} != {'renewable': True}
+E     {'renew_block_reason': 'MAX_RENEWALS'} != {'renew_block_reason': None}
+E     Use -v to get more diff
+_______________ test_fulfill_replay_does_not_create_second_loan _______________
+verifier\tests\test_07_idempotency.py:81: in test_fulfill_replay_does_not_create_second_loan
+    replay = api.json(api.fulfill(hold["id"], key="ful-7401"), 201)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\verifier_harness.py:297: in json
+    raise AssertionError(f"期望 HTTP {expected_status}，实际 {resp.status_code}：{resp.text[:500]}")
+E   AssertionError: 期望 HTTP 201，实际 409：{"code":"HOLD_NOT_READY","message":"该预约当前不是待取书状态"}
+_______________ test_cancel_replay_does_not_advance_queue_twice _______________
+verifier\tests\test_07_idempotency.py:105: in test_cancel_replay_does_not_advance_queue_twice
+    replay = api.json(api.cancel_hold(h1["id"], key="can-7501"), 200)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\verifier_harness.py:297: in json
+    raise AssertionError(f"期望 HTTP {expected_status}，实际 {resp.status_code}：{resp.text[:500]}")
+E   AssertionError: 期望 HTTP 200，实际 409：{"code":"HOLD_NOT_ACTIVE","message":"只有排队中或待取书的预约可以取消"}
+_______________ test_pay_fines_replay_returns_original_response _______________
+verifier\tests\test_07_idempotency.py:125: in test_pay_fines_replay_returns_original_response
+    replay = api.json(api.pay(m["id"], key="pay-7601"), 200)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\verifier_harness.py:297: in json
+    raise AssertionError(f"期望 HTTP {expected_status}，实际 {resp.status_code}：{resp.text[:500]}")
+E   AssertionError: 期望 HTTP 200，实际 409：{"code":"NO_OUTSTANDING_FINES","message":"该读者没有未缴罚款"}
+__________________ test_same_key_different_body_is_conflict ___________________
+verifier\tests\test_07_idempotency.py:137: in test_same_key_different_body_is_conflict
+    api.error(api.borrow(m2["id"], b2["id"], key="same-key-1"), 409, "IDEMPOTENCY_KEY_REUSED")
+verifier\verifier_harness.py:302: in error
+    raise AssertionError(f"期望 HTTP {expected_status}，实际 {resp.status_code}：{resp.text[:500]}")
+E   AssertionError: 期望 HTTP 409，实际 201：{"id":2,"copy_id":2,"book_id":2,"book_title":"书二","member_id":2,"member_name":"乙","borrowed_on":"2026-12-14","due_on":"2026-12-28","returned_on":null,"status":"active","renew_count":0,"fine_cents":0,"accrued_fine_cents":0,"renewable":true,"renew_block_reason":null}
+_________________ test_invalid_idempotency_keys_are_rejected __________________
+verifier\tests\test_07_idempotency.py:154: in test_invalid_idempotency_keys_are_rejected
+    api.error(resp, 422, "VALIDATION_ERROR")
+verifier\verifier_harness.py:302: in error
+    raise AssertionError(f"期望 HTTP {expected_status}，实际 {resp.status_code}：{resp.text[:500]}")
+E   AssertionError: 期望 HTTP 422，实际 201：{"id":1,"copy_id":1,"book_id":1,"book_title":"校验书","member_id":1,"member_name":"甲","borrowed_on":"2026-12-14","due_on":"2026-12-28","returned_on":null,"status":"active","renew_count":0,"fine_cents":0,"accrued_fine_cents":0,"renewable":true,"renew_block_reason":null}
+_______________ test_idempotency_records_persist_across_restart _______________
+verifier\tests\test_07_idempotency.py:196: in test_idempotency_records_persist_across_restart
+    replay = api.json(api.borrow(m["id"], b["id"], key="persist-borrow"), 201)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\verifier_harness.py:297: in json
+    raise AssertionError(f"期望 HTTP {expected_status}，实际 {resp.status_code}：{resp.text[:500]}")
+E   AssertionError: 期望 HTTP 201，实际 409：{"code":"ALREADY_BORROWED","message":"该读者已借阅此题名，未归还前不能重复借阅"}
+____________________ test_key_is_scoped_by_method_and_path ____________________
+verifier\tests\test_07_idempotency.py:219: in test_key_is_scoped_by_method_and_path
+    assert api.json(api.borrow(m1["id"], b1["id"], key="shared-key"), 201) == loan
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\verifier_harness.py:297: in json
+    raise AssertionError(f"期望 HTTP {expected_status}，实际 {resp.status_code}：{resp.text[:500]}")
+E   AssertionError: 期望 HTTP 201，实际 409：{"code":"ALREADY_BORROWED","message":"该读者已借阅此题名，未归还前不能重复借阅"}
+_______________ test_replay_happens_before_business_validation ________________
+verifier\tests\test_07_idempotency.py:241: in test_replay_happens_before_business_validation
+    assert replay.json() == first
+E   AssertionError: assert {'id': 2, 'co...': '先重放', ...} == {'id': 1, 'co...': '先重放', ...}
+E     
+E     Omitting 14 identical items, use -vv to show
+E     Differing items:
+E     {'id': 2} != {'id': 1}
+E     Use -v to get more diff
+__________________ test_body_key_order_is_ignored_for_replay __________________
+verifier\tests\test_07_idempotency.py:262: in test_body_key_order_is_ignored_for_replay
+    body2 = api.json(replay, 201)
+            ^^^^^^^^^^^^^^^^^^^^^
+verifier\verifier_harness.py:297: in json
+    raise AssertionError(f"期望 HTTP {expected_status}，实际 {resp.status_code}：{resp.text[:500]}")
+E   AssertionError: 期望 HTTP 201，实际 409：{"code":"ALREADY_BORROWED","message":"该读者已借阅此题名，未归还前不能重复借阅"}
+__________ test_hold_replay_returns_saved_body_even_if_queue_changed __________
+verifier\tests\test_07_idempotency.py:280: in test_hold_replay_returns_saved_body_even_if_queue_changed
+    assert api.holds(student["id"])[0]["position"] == 2
+E   assert 1 == 2
+_____ test_concurrent_holds_from_many_members_all_succeed_and_are_ordered _____
+verifier\tests\test_08_concurrency.py:82: in test_concurrent_holds_from_many_members_all_succeed_and_are_ordered
+    assert order == sorted(order), "并发入队后队列顺序仍应为：等级优先、同级 id 升序"
+E   AssertionError: 并发入队后队列顺序仍应为：等级优先、同级 id 升序
+E   assert [(1, 1), (1, ..., (2, 6), ...] == [(0, 4), (0, ..., (2, 3), ...]
+E     
+E     At index 0 diff: (1, 1) != (0, 4)
+E     Use -v to get more diff
+_________ test_concurrent_returns_same_loan_only_once_and_single_fine _________
+verifier\tests\test_08_concurrency.py:136: in test_concurrent_returns_same_loan_only_once_and_single_fine
+    assert fines["outstanding_cents"] == 200
+E   assert 0 == 200
+___________ test_ui_catalog_search_borrow_return_and_member_switch ____________
+verifier\tests\test_10_ui.py:101: in test_ui_catalog_search_borrow_return_and_member_switch
+    expect(page.get_by_test_id(f"book-reserved-{b1['id']}")).to_have_text("待取 0")
+E   AssertionError: Locator expected to have text '待取 0'
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_have_text" with timeout 5000ms
+E     - waiting for get_by_test_id("book-reserved-1")
+E   
+E   Aria snapshot:
+E   - banner:
+E     - text: 青
+E     - heading "青禾社区图书馆" [level=1]
+E     - paragraph: 借阅 · 归还
+E     - text: 今日 2026-12-14 今日开馆 当前读者
+E     - combobox "当前读者":
+E       - option "陈知远（教师）" [selected]
+E       - option "林小满（学生）"
+E       - option "赵一鸣（学生）"
+E       - option "何秀兰（访客）"
+E   - tablist:
+E     - tab "馆藏"
+E     - tab "我的借阅"
+E   - main:
+E     - searchbox "搜索书名、作者或 ISBN"
+E     - text: 点击「借阅」即可借出在架副本
+E     - article:
+E       - heading "雾港手记" [level=3]
+E       - text: 作者：林见川 文学 可借 2 / 2
+E       - button "借阅"
+E     - article:
+E       - heading "星轨下的邮差" [level=3]
+E       - text: 作者：周遥 科幻 可借 1 / 1
+E       - button "借阅"
+E     - article:
+E       - heading "麦田与钟表" [level=3]
+E       - text: 作者：沈栖 文学 可借 1 / 1
+E       - button "借阅"
+E     - article:
+E       - heading "长夜灯窗" [level=3]
+E       - text: 作者：顾汀 历史 可借 1 / 1
+E       - button "借阅"
+E     - article:
+E       - heading "纸上的潮汐" [level=3]
+E       - text: 作者：黎望 文学 可借 0 / 0
+E       - button "借阅" [disabled]
+E       - text: 暂无可借副本
+E     - article:
+E       - heading "南方食谱" [level=3]
+E       - text: 作者：苏禾 生活 可借 1 / 1
+E       - button "借阅"
+__________ test_ui_member_switch_hold_button_states_and_search_empty __________
+verifier\tests\test_10_ui.py:176: in test_ui_member_switch_hold_button_states_and_search_empty
+    expect(page.get_by_test_id(f"hold-button-{b1['id']}")).to_be_disabled()
+E   AssertionError: Locator expected to be disabled
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_be_disabled" with timeout 5000ms
+E     - waiting for get_by_test_id("hold-button-1")
+E   
+E   Aria snapshot:
+E   - banner:
+E     - text: 青
+E     - heading "青禾社区图书馆" [level=1]
+E     - paragraph: 借阅 · 归还
+E     - text: 今日 2026-12-14 今日开馆 当前读者
+E     - combobox "当前读者":
+E       - option "陈知远（教师）"
+E       - option "林小满（学生）"
+E       - option "赵一鸣（学生）" [selected]
+E       - option "何秀兰（访客）"
+E   - tablist:
+E     - tab "馆藏"
+E     - tab "我的借阅"
+E   - main:
+E     - searchbox "搜索书名、作者或 ISBN"
+E     - text: 点击「借阅」即可借出在架副本
+E     - article:
+E       - heading "雾港手记" [level=3]
+E       - text: 作者：林见川 文学 可借 2 / 2
+E       - button "借阅"
+E     - article:
+E       - heading "星轨下的邮差" [level=3]
+E       - text: 作者：周遥 科幻 可借 1 / 1
+E       - button "借阅"
+E     - article:
+E       - heading "麦田与钟表" [level=3]
+E       - text: 作者：沈栖 文学 可借 1 / 1
+E       - button "借阅"
+E     - article:
+E       - heading "长夜灯窗" [level=3]
+E       - text: 作者：顾汀 历史 可借 1 / 1
+E       - button "借阅"
+E     - article:
+E       - heading "纸上的潮汐" [level=3]
+E       - text: 作者：黎望 文学 可借 0 / 0
+E       - button "借阅" [disabled]
+E       - text: 暂无可借副本
+E     - article:
+E       - heading "南方食谱" [level=3]
+E       - text: 作者：苏禾 生活 可借 1 / 1
+E       - button "借阅"
+_______________ test_ui_renew_disabled_reasons_and_fine_display _______________
+verifier\tests\test_10_ui.py:234: in test_ui_renew_disabled_reasons_and_fine_display
+    expect(page.get_by_test_id(f"renew-button-{loan_s1['id']}")).to_be_enabled()
+E   AssertionError: Locator expected to be enabled
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_be_enabled" with timeout 5000ms
+E     - waiting for get_by_test_id("renew-button-1")
+E   
+E   Aria snapshot:
+E   - banner:
+E     - text: 青
+E     - heading "青禾社区图书馆" [level=1]
+E     - paragraph: 借阅 · 归还
+E     - text: 今日 2026-12-14 今日开馆 当前读者
+E     - combobox "当前读者":
+E       - option "陈知远（教师）"
+E       - option "林小满（学生）" [selected]
+E       - option "赵一鸣（学生）"
+E       - option "何秀兰（访客）"
+E   - tablist:
+E     - tab "馆藏"
+E     - tab "我的借阅"
+E   - main:
+E     - heading "当前借阅" [level=2]
+E     - text: 到期日按自然日计算 雾港手记 借出 2026-12-14 到期 2026-12-17 借阅中
+E     - button "归还"
+____________________ test_ui_fines_block_and_pay_unblocks _____________________
+verifier\tests\test_10_ui.py:281: in test_ui_fines_block_and_pay_unblocks
+    assert ret["fine_cents"] == 200
+E   assert 50 == 200
+__________________ test_ui_hold_ready_fulfill_and_queue_page __________________
+verifier\tests\test_10_ui.py:338: in test_ui_hold_ready_fulfill_and_queue_page
+    assert api.holds(d["s1"]["id"])[0]["position"] == 2
+E   assert 3 == 2
+_________________ test_ui_expired_hold_status_and_next_ready __________________
+verifier\tests\test_10_ui.py:397: in test_ui_expired_hold_status_and_next_ready
+    assert api.holds(d["s1"]["id"])[0]["pickup_deadline"] == pickup_deadline(UI_CFG, TODAY) == "2026-12-16"
+E   AssertionError: assert '2026-12-17' == '2026-12-16'
+E     
+E     - 2026-12-16
+E     ?          ^
+E     + 2026-12-17
+E     ?          ^
+_____________________ test_ui_cancel_hold_refreshes_queue _____________________
+verifier\tests\test_10_ui.py:438: in test_ui_cancel_hold_refreshes_queue
+    expect(page.get_by_test_id(f"hold-position-{h_s1['id']}")).to_have_text("第 2 位")
+E   AssertionError: Locator expected to have text '第 2 位'
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_have_text" with timeout 5000ms
+E     - waiting for get_by_test_id("hold-position-1")
+E   
+E   Aria snapshot:
+E   - banner:
+E     - text: 青
+E     - heading "青禾社区图书馆" [level=1]
+E     - paragraph: 借阅 · 归还
+E     - text: 今日 2026-12-14 今日开馆 当前读者
+E     - combobox "当前读者":
+E       - option "陈知远（教师）"
+E       - option "林小满（学生）" [selected]
+E       - option "赵一鸣（学生）"
+E       - option "何秀兰（访客）"
+E   - tablist:
+E     - tab "馆藏"
+E     - tab "我的借阅"
+E   - main:
+E     - heading "当前借阅" [level=2]
+E     - text: 到期日按自然日计算 暂无借阅记录
+_________ test_randomized_model_matches_independent_oracle[20261221] __________
+verifier\tests\test_11_randomized.py:225: in test_randomized_model_matches_independent_oracle
+    _scenario(seed, make_server)
+verifier\tests\test_11_randomized.py:157: in _scenario
+    assert body["due_on"] == exp["due_on"], f"[{step}] {lk} 续借到期日：期望 {exp['due_on']}，实际 {body['due_on']}"
+E   AssertionError: [18] L3 续借到期日：期望 2026-12-25，实际 2027-01-06
+E   assert '2027-01-06' == '2026-12-25'
+E     
+E     - 2026-12-25
+E     + 2027-01-06
+_________ test_randomized_model_matches_independent_oracle[20261222] __________
+verifier\tests\test_11_randomized.py:225: in test_randomized_model_matches_independent_oracle
+    _scenario(seed, make_server)
+verifier\tests\test_11_randomized.py:157: in _scenario
+    assert body["due_on"] == exp["due_on"], f"[{step}] {lk} 续借到期日：期望 {exp['due_on']}，实际 {body['due_on']}"
+E   AssertionError: [23] L3 续借到期日：期望 2026-12-29，实际 2027-01-07
+E   assert '2027-01-07' == '2026-12-29'
+E     
+E     - 2026-12-29
+E     + 2027-01-07
+=========================== short test summary info ===========================
+FAILED verifier/tests/test_02_dates_closed_days.py::test_renew_due_date_rolls_over_closed_days
+FAILED verifier/tests/test_02_dates_closed_days.py::test_pickup_deadline_rolls_over_closed_days
+FAILED verifier/tests/test_02_dates_closed_days.py::test_ready_hold_valid_on_deadline_day_and_expired_next_day
+FAILED verifier/tests/test_03_holds_queue.py::test_queue_priority_is_tier_then_creation_and_dynamic
+FAILED verifier/tests/test_03_holds_queue.py::test_return_promotes_top_and_reserves_copy
+FAILED verifier/tests/test_03_holds_queue.py::test_add_copy_assigns_immediately
+FAILED verifier/tests/test_03_holds_queue.py::test_fulfill_blocked_by_fines_until_pay
+FAILED verifier/tests/test_03_holds_queue.py::test_queue_endpoint_shape_and_ordering
+FAILED verifier/tests/test_04_renewals.py::test_renew_due_date_rolls_over_closed_days
+FAILED verifier/tests/test_04_renewals.py::test_max_renewals_is_read_from_config
+FAILED verifier/tests/test_04_renewals.py::test_renew_reason_priority_and_loan_flags
+FAILED verifier/tests/test_04_renewals.py::test_renew_is_not_blocked_by_fines
+FAILED verifier/tests/test_05_fines.py::test_fine_formula_and_cap - assert (1...
+FAILED verifier/tests/test_05_fines.py::test_blocking_threshold_exact_boundary
+FAILED verifier/tests/test_05_fines.py::test_overdue_unreturned_does_not_block_accrued_vs_assessed
+FAILED verifier/tests/test_05_fines.py::test_return_promotes_ready_hold_and_assesses_fine
+FAILED verifier/tests/test_05_fines.py::test_error_priority_for_hold_and_borrow
+FAILED verifier/tests/test_05_fines.py::test_fine_policy_is_read_from_config
+FAILED verifier/tests/test_06_migration.py::test_migrated_overdue_loan_fine_and_blocking
+FAILED verifier/tests/test_07_idempotency.py::test_borrow_replay_returns_same_response_and_no_duplicate
+FAILED verifier/tests/test_07_idempotency.py::test_hold_replay_returns_same_response_and_no_duplicate
+FAILED verifier/tests/test_07_idempotency.py::test_return_replay_does_not_double_assess_fine
+FAILED verifier/tests/test_07_idempotency.py::test_renew_replay_does_not_renew_twice
+FAILED verifier/tests/test_07_idempotency.py::test_fulfill_replay_does_not_create_second_loan
+FAILED verifier/tests/test_07_idempotency.py::test_cancel_replay_does_not_advance_queue_twice
+FAILED verifier/tests/test_07_idempotency.py::test_pay_fines_replay_returns_original_response
+FAILED verifier/tests/test_07_idempotency.py::test_same_key_different_body_is_conflict
+FAILED verifier/tests/test_07_idempotency.py::test_invalid_idempotency_keys_are_rejected
+FAILED verifier/tests/test_07_idempotency.py::test_idempotency_records_persist_across_restart
+FAILED verifier/tests/test_07_idempotency.py::test_key_is_scoped_by_method_and_path
+FAILED verifier/tests/test_07_idempotency.py::test_replay_happens_before_business_validation
+FAILED verifier/tests/test_07_idempotency.py::test_body_key_order_is_ignored_for_replay
+FAILED verifier/tests/test_07_idempotency.py::test_hold_replay_returns_saved_body_even_if_queue_changed
+FAILED verifier/tests/test_08_concurrency.py::test_concurrent_holds_from_many_members_all_succeed_and_are_ordered
+FAILED verifier/tests/test_08_concurrency.py::test_concurrent_returns_same_loan_only_once_and_single_fine
+FAILED verifier/tests/test_10_ui.py::test_ui_catalog_search_borrow_return_and_member_switch
+FAILED verifier/tests/test_10_ui.py::test_ui_member_switch_hold_button_states_and_search_empty
+FAILED verifier/tests/test_10_ui.py::test_ui_renew_disabled_reasons_and_fine_display
+FAILED verifier/tests/test_10_ui.py::test_ui_fines_block_and_pay_unblocks - a...
+FAILED verifier/tests/test_10_ui.py::test_ui_hold_ready_fulfill_and_queue_page
+FAILED verifier/tests/test_10_ui.py::test_ui_expired_hold_status_and_next_ready
+FAILED verifier/tests/test_10_ui.py::test_ui_cancel_hold_refreshes_queue - As...
+FAILED verifier/tests/test_11_randomized.py::test_randomized_model_matches_independent_oracle[20261221]
+FAILED verifier/tests/test_11_randomized.py::test_randomized_model_matches_independent_oracle[20261222]
+44 failed, 36 passed in 244.35s (0:04:04)
+
+[stderr]
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+# verifier exit=1 elapsed=245.5s
+# 结论: 存在失败检查项（未通过）

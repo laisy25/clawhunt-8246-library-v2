@@ -1,0 +1,23 @@
+# 交付物合规自检 · 2026-12-21 21:11:25
+# repo = C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-8246
+
+PASS  必需文件齐全 — 29 个文件均在
+PASS  LICENSE 为 MIT
+PASS  依赖许可证清单完整 — 8 项
+PASS  授权覆盖 AI 训练与评测
+PASS  来源声明为原创合成数据
+PASS  快照与迁移 fixture 同哈希 — 2da5bc364c4f5f67…
+PASS  seed.py 可重建同哈希快照 — 2da5bc364c4f5f67…
+PASS  快照规模符合说明（8/6/11/8） — members=8 books=6 copies=11 loans=8
+PASS  快照数据无手机号/邮箱/身份证/凭证 — 0 命中
+PASS  源码/文档无手机号/邮箱/身份证/凭证 — 扫描 120 个文件，0 命中
+PASS  测试文件为 11 个 — ['test_01_regression.py', 'test_02_dates_closed_days.py', 'test_03_holds_queue.py', 'test_04_renewals.py', 'test_05_fines.py', 'test_06_migration.py', 'test_07_idempotency.py', 'test_08_concurrency.py', 'test_09_scale.py', 'test_10_ui.py', 'test_11_randomized.py']
+PASS  verifier 用例收集数 = 80 — collected=80
+PASS  参考解证据：80 passed 且 exit=0
+PASS  alternate 证据：80 passed 且 exit=0
+PASS  空提交证据：候选不可用且 exit=1
+PASS  starter 证据：有失败且 exit=1 — 71 failed, 6 passed
+PASS  partial 证据：有失败且 exit=1 — 44 failed, 36 passed
+PASS  README 说明全合成数据与仓库地址
+
+# 结论: 全部通过

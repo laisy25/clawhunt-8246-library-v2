@@ -1,0 +1,16 @@
+# 青禾社区图书馆 v2 · 独立 verifier
+# 运行时间: 2026-12-21 20:47:01
+# 候选工作区: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-8246\solution
+
+........................................................................ [ 90%]
+........                                                                 [100%]
+80 passed in 269.91s (0:04:29)
+
+[stderr]
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+# verifier exit=0 elapsed=271.1s
+# 结论: 全部检查通过

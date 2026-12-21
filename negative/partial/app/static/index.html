@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>青禾社区图书馆 · 借阅系统</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">青</span>
+      <div>
+        <h1>青禾社区图书馆</h1>
+        <p class="sub">借阅 · 归还</p>
+      </div>
+    </div>
+    <div class="today-box">
+      <span data-testid="today" id="today-label" class="today"></span>
+      <span data-testid="open-status" id="open-status" class="badge"></span>
+      <label class="member-picker">当前读者
+        <select data-testid="member-select" id="member-select"></select>
+      </label>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button data-testid="tab-catalog" class="tab active" data-tab="catalog" role="tab">馆藏</button>
+    <button data-testid="tab-my" class="tab" data-tab="my" role="tab">我的借阅</button>
+  </nav>
+
+  <main>
+    <section id="panel-catalog" class="panel">
+      <div class="toolbar">
+        <input data-testid="catalog-search" id="catalog-search" type="search"
+               placeholder="搜索书名、作者或 ISBN" autocomplete="off">
+        <span class="hint">点击「借阅」即可借出在架副本</span>
+      </div>
+      <div data-testid="catalog-list" id="catalog-list" class="book-grid"></div>
+    </section>
+
+    <section id="panel-my" class="panel hidden">
+      <div class="section-head">
+        <h2>当前借阅</h2>
+        <span class="hint">到期日按自然日计算</span>
+      </div>
+      <div data-testid="my-loans" id="my-loans"></div>
+    </section>
+  </main>
+
+  <div data-testid="toast" id="toast" class="toast hidden" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
