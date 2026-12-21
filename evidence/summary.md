@@ -3,7 +3,7 @@
 - 机器 / 环境：Windows 11（10.0.26300）、Python 3.14.0、FastAPI 0.141.1、Uvicorn 0.34.0、httpx 0.28.1、pytest 9.2.0、Playwright 1.62.0 + Chromium 1234；详见 `evidence/env.txt`。
 - 运行日期：2026-12-21（CST）。
 - 所有运行均为真实执行：`python verifier/run_verifier.py --target <候选> --out evidence/<文件>`，无手工改写结果。
-- 交付仓库提交：`{{COMMIT}}`（本文件随仓库提交；证据先于提交产生，提交后仅补录哈希与文档）。
+- 交付仓库提交：`1472d3d`（代码、任务、verifier 与证据的提交；本文件/签署信息/合规自检在后续提交补录，`git log` 可查）。
 
 ## 1. 用例清单（11 文件 / 80 项）
 

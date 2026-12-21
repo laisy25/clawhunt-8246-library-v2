@@ -95,7 +95,7 @@
 
 - `negative/partial` 的失败分类：日期 3、预约 5、续借 4、罚款 6、迁移 1、幂等 14、并发 2、UI 7、随机 2；回归 7 与规模 3 全过——说明 verifier 能精确定位“哪一类没做对”，不是整体拒绝；硬编码策略、FIFO 队列、忽略幂等、缺页面联动分别被对应类别拦下。
 - 合规自检：`scripts/check_delivery.py` → `evidence/delivery-check.txt`；性能基线：`scripts/scale_bench.py` → `evidence/scale-bench.txt`。
-- 仓库提交：`{{COMMIT}}`（证据先于提交产生，提交后补录哈希）。
+- 仓库提交：`1472d3d`（任务/verifier/参考解与证据的提交；文档补录在后续提交，`git log` 可查）。
 
 ### 9.1 规则↔用例对照（摘要）
 
