@@ -130,7 +130,9 @@ python scripts/run_evidence.py
 
 ```bash
 # 0) 依赖（Python 3.11+；Linux/macOS 把 python 换成 python3 即可）
-python -m pip install "fastapi>=0.110,<1" "uvicorn>=0.29,<1" "pytest>=8" "httpx>=0.27" playwright
+#    本机实测锁定版本：fastapi==0.141.1 starlette==1.6.0 pydantic==2.13.5 uvicorn==0.34.0
+#                    pytest==9.2.0 httpx==0.28.1 playwright==1.62.0 + chromium-1234
+python -m pip install "fastapi==0.141.1" "uvicorn==0.34.0" "pytest==9.2.0" "httpx==0.28.1" "playwright==1.62.0"
 python -m playwright install chromium          # 仅 UI 检查需要；Linux 无桌面环境可加 --with-deps
 
 # 1) 初始 workspace 与参考解自检
@@ -149,6 +151,8 @@ python scripts/check_delivery.py
 ```
 
 本题不依赖 Docker/数据库服务/Redis/外网；若需容器化，只需在任意 Python 3.11+ 镜像中执行上述 0–3 步（未随包提供未经验证的 Dockerfile）。
+
+**稳定性与可复现记录**：同一环境下 `solution` 两轮全量实跑均全过（旧版 77 项与最终 80 项）、`alternate` 80 passed、`partial`/`starter` 失败结果稳定；`starter/data/library.db` 与 `verifier/fixtures/library-v1.db` 的 sha256 均为 `2da5bc36…`，`seed.py` 重建后哈希一致（`evidence/env.txt`、`evidence/delivery-check.txt`）；性能基线的机器规格、预热 2 次 + 采样 20 次与阈值 1000ms 见 `evidence/scale-bench.txt`。逐条证据文件索引：`evidence/tests.txt`（参考解）、`evidence/alternate-pass.txt`（不同实现）、`evidence/starter-fail.txt`、`evidence/empty-fail.txt`、`evidence/partial-fail.txt`、`evidence/summary.md`（失败分类与行号）。
 
 ## 7. 来源与授权
 
